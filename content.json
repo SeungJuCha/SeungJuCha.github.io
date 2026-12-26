@@ -4,12 +4,12 @@
   "institution": "Hanyang University",
   "location": "Republic of Korea",
   "advisor": "Prof. Dong-Jin Kim",
-  "intro": "I am a Ph.D. student in Artificial Intelligence at Hanyang University, advised by Prof. Dong-Jin Kim. My research interests include diffusion and flow models, efficient generation, and physics-aware long-horizon video generation.",
+  "intro": "I am a Ph.D. student in Artificial Intelligence at Hanyang University, advised by Prof. Dong-Jin Kim. My research focuses on efficient generative modeling and diffusion model acceleration, particularly training-free inference optimization using token merging and feature caching. I am also interested in efficient long-horizon video generation.",
   "research_interests": [
-    "Diffusion & Flow Models",
-    "Efficient Generation",
-    "Physics-Aware Video",
-    "Long-Horizon World Models"
+    "Diffusion Model Acceleration",
+    "Training-Free Efficient Inference",
+    "Token Merging & Feature Caching",
+    "Efficient Image & Video Generation"
   ],
   "emails": [
     "sju9020@hanyang.ac.kr",
@@ -23,49 +23,70 @@
   "news": [
     {
       "year": 2026,
-      "headline": "Which Tokens to Merge? at NeurIPS 2026",
-      "detail": "Our work on diffusion dynamics for efficient image generation appears at NeurIPS 2026.",
-      "url": "https://neurips.cc/virtual/2026/poster/151199"
+      "headline": "Paper accepted to ICLR 2027",
+      "detail": "Terminal-Sensitivity-Aware Feature Caching for Efficient Diffusion Inference (TSenCache).",
+      "url": "https://openreview.net/forum?id=aQweuGQ1DT"
     },
     {
       "year": 2026,
-      "headline": "Oral presentation at ACCV 2026",
-      "detail": "Beyond Pairwise Repulsion: Collective Diversity via Determinant Maximization in Diffusion Sampling.",
+      "headline": "Paper accepted to NeurIPS 2026",
+      "detail": "Which Tokens to Merge? Diffusion Dynamics for Efficient Image Generation (DaTMe).",
+      "url": "https://arxiv.org/abs/2610.22370"
+    },
+    {
+      "year": 2026,
+      "headline": "Two papers accepted to ACCV 2026",
+      "detail": "Not Just a Subject (EOS-Story) and Beyond Pairwise Repulsion (Oral).",
+      "url": "https://sites.google.com/view/hyu-mm/publications/intl-conference"
+    },
+    {
+      "year": 2026,
+      "headline": "Publications at CVPR 2026 and EMNLP 2026",
+      "detail": "Adaptive Auxiliary Prompt Blending, SAIL, ADAPT (Findings), and Seeing Before Synthesizing.",
       "url": ""
-    },
-    {
-      "year": 2026,
-      "headline": "Three papers at CVPR 2026 and CVPR 2026 Findings",
-      "detail": "Adaptive Auxiliary Prompt Blending and SAIL at CVPR; ADAPT at CVPR Findings.",
-      "url": ""
-    },
-    {
-      "year": 2026,
-      "headline": "Seeing Before Synthesizing at EMNLP 2026",
-      "detail": "Work on VLM-guided transition event discovery for dense video captioning.",
-      "url": "https://arxiv.org/abs/2609.04183"
     },
     {
       "year": 2025,
       "headline": "ScaleDiff at NeurIPS 2025",
-      "detail": "Higher-resolution image synthesis via efficient and model-agnostic diffusion.",
+      "detail": "Higher-resolution image synthesis via efficient, model-agnostic diffusion.",
       "url": "https://neurips.cc/virtual/2025/loc/san-diego/poster/117898"
-    },
-    {
-      "year": 2025,
-      "headline": "VerbDiff at CVPR 2025",
-      "detail": "Text-only diffusion models with enhanced interaction awareness.",
-      "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Cha_VerbDiff_Text-Only_Diffusion_Models_with_Enhanced_Interaction_Awareness_CVPR_2025_paper.html"
     }
   ],
   "publications": [
+    {
+      "category": "Generative Modeling",
+      "title": "Terminal-Sensitivity-Aware Feature Caching for Efficient Diffusion Inference",
+      "authors": "Sungho Koh, SeungJu Cha, Yebin Ahn, Dong-Jin Kim",
+      "venue": "ICLR 2027",
+      "year": 2027,
+      "url": "https://openreview.net/forum?id=aQweuGQ1DT"
+    },
     {
       "category": "Generative Modeling",
       "title": "Which Tokens to Merge? Diffusion Dynamics for Efficient Image Generation",
       "authors": "SeungJu Cha, Ye-Chan Kim, HyunGee Kim, Sungho Koh, Dong-Jin Kim",
       "venue": "NeurIPS 2026",
       "year": 2026,
-      "url": "https://neurips.cc/virtual/2026/poster/151199"
+      "url": "https://arxiv.org/abs/2610.22370",
+      "code_url": "https://github.com/SeungJuCha/DaTMe"
+    },
+    {
+      "category": "Generative Modeling",
+      "title": "Not Just a Subject: Capturing Adaptive Scene-Specific Variance for Visual Storytelling",
+      "authors": "SeungJu Cha, Ye-Chan Kim, Kwanyoung Lee, Dong-Jin Kim",
+      "venue": "ACCV 2026",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2610.22320",
+      "code_url": "https://github.com/SeungJuCha/EOS-Story"
+    },
+    {
+      "category": "Generative Modeling",
+      "title": "Beyond Pairwise Repulsion: Collective Diversity via Determinant Maximization in Diffusion Sampling",
+      "authors": "Kwanyoung Lee, SeungJu Cha, Yebin Ahn, Sungho Koh, Dong-Jin Kim",
+      "venue": "ACCV 2026",
+      "year": 2026,
+      "award": "Oral",
+      "url": "https://arxiv.org/abs/2610.22267"
     },
     {
       "category": "Generative Modeling",
@@ -77,28 +98,11 @@
     },
     {
       "category": "Generative Modeling",
-      "title": "Beyond Pairwise Repulsion: Collective Diversity via Determinant Maximization in Diffusion Sampling",
-      "authors": "Kwanyoung Lee, SeungJu Cha, Yebin Ahn, Sungho Koh, Dong-Jin Kim",
-      "venue": "ACCV 2026",
-      "year": 2026,
-      "award": "Oral",
-      "url": ""
-    },
-    {
-      "category": "Generative Modeling",
       "title": "VerbDiff: Text-Only Diffusion Models with Enhanced Interaction Awareness",
       "authors": "SeungJu Cha, Kwanyoung Lee, Youngchan Kim, Hyunwoo Oh, Dong-Jin Kim",
       "venue": "CVPR 2025",
       "year": 2025,
       "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Cha_VerbDiff_Text-Only_Diffusion_Models_with_Enhanced_Interaction_Awareness_CVPR_2025_paper.html"
-    },
-    {
-      "category": "Generative Modeling",
-      "title": "Not Just a Subject: Capturing Adaptive Scene-Specific Variance for Visual Storytelling",
-      "authors": "SeungJu Cha, Ye-Chan Kim, Kwanyoung Lee, Dong-Jin Kim",
-      "venue": "ACCV 2026",
-      "year": 2026,
-      "url": ""
     },
     {
       "category": "Generative Modeling",
