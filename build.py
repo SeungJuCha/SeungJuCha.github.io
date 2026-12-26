@@ -91,7 +91,12 @@ def publications_html() -> str:
             if item.get("url"):
                 title = external(item["url"], item["title"], "pub-title-link")
             award = f'<span class="pub-award">{h(item["award"])}</span>' if item.get("award") else ""
-            action = f'<a class="pub-link" href="{validate_url(item["url"])}" target="_blank" rel="noopener noreferrer" aria-label="View paper: {h(item["title"])}">Paper {arrow_icon()}</a>' if item.get("url") else ""
+            links = []
+            if item.get("url"):
+                links.append(f'<a class="pub-link" href="{validate_url(item["url"])}" target="_blank" rel="noopener noreferrer">Paper</a>')
+            if item.get("code_url"):
+                links.append(f'<a class="pub-link" href="{validate_url(item["code_url"])}" target="_blank" rel="noopener noreferrer">Code</a>')
+            action = " · ".join(links)
             out.append(f'''
             <article class="publication-item">
               <div class="pub-index" aria-hidden="true">{number:02d}<span class="pub-index-line"></span></div>
@@ -134,7 +139,7 @@ def render() -> str:
     scholar = validate_url(DATA["links"]["scholar"])
     github = validate_url(DATA["links"]["github"])
     linkedin = validate_url(DATA["links"]["linkedin"])
-    chips = "\n".join(f'<span class="interest-chip">{h(interest)}</span>' for interest in DATA["research_interests"])
+    chips = " · ".join(h(interest) for interest in DATA["research_interests"])
     email_main, email_other = DATA["emails"]
     contact_main = h(email_main)
     contact_other = h(email_other)
@@ -155,11 +160,11 @@ def render() -> str:
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f9fc">
-  <meta name="description" content="SeungJu Cha is a Ph.D. student in Artificial Intelligence at Hanyang University, working on diffusion and flow models, efficient generation, and physics-aware video generation.">
+  <meta name="description" content="SeungJu Cha is a Ph.D. student in Artificial Intelligence at Hanyang University, working on efficient diffusion and flow model inference, token merging, and feature caching.">
   <meta name="author" content="SeungJu Cha">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="SeungJu Cha | AI Researcher">
-  <meta property="og:description" content="Ph.D. Student in Artificial Intelligence at Hanyang University. Research in diffusion, flow models, and long-horizon video generation.">
+  <meta property="og:description" content="Ph.D. Student in Artificial Intelligence at Hanyang University. Research in efficient diffusion and flow model inference and image/video generation.">
   <meta property="og:image" content="assets/profile.jpg">
   <meta name="color-scheme" content="light">
   <title>SeungJu Cha | AI Researcher</title>
@@ -172,7 +177,7 @@ def render() -> str:
   <a href="#main" class="skip-link">Skip to content</a>
   <header class="site-header">
     <div class="header-inner wrap">
-      <a href="#top" class="wordmark" aria-label="SeungJu Cha, home"><span class="wordmark-icon">SC<span>.</span></span><span class="wordmark-name">SeungJu Cha</span></a>
+      <a href="#top" class="wordmark" aria-label="SeungJu Cha, home"><span class="wordmark-name">SeungJu Cha</span></a>
       <nav aria-label="Main navigation" class="nav-links">
         <a href="#news">News</a>
         <a href="#publications">Publications</a>
@@ -187,10 +192,10 @@ def render() -> str:
     <section class="hero wrap" id="top" aria-label="Introduction">
       <div class="hero-content">
         <div class="small-label"><span class="label-rule"></span> HANYANG UNIVERSITY <span class="label-divider">/</span> REPUBLIC OF KOREA</div>
-        <h1>SeungJu <span>Cha.</span></h1>
+        <h1>SeungJu Cha</h1>
         <p class="hero-subtitle">{h(DATA['role'])}<br><span>{h(DATA['institution'])}</span></p>
         <p class="hero-description">{h(DATA['intro'])}</p>
-        <div class="interests" aria-label="Research interests">{chips}</div>
+        <p class="interests"><strong>Research interests:</strong> {chips}</p>
         <div class="hero-contact">
           <div class="email-links">
             <a href="mailto:{contact_main}">{mail_icon()} {contact_main}</a>
@@ -205,18 +210,18 @@ def render() -> str:
         </div>
       </div>
       <div class="hero-portrait">
-        <div class="portrait-backdrop"></div>
+        
         <div class="portrait-frame">
           <picture>
             <source srcset="assets/profile.webp" type="image/webp">
             <img src="assets/profile.jpg" alt="Portrait of SeungJu Cha" width="591" height="787" fetchpriority="high">
           </picture>
         </div>
-        <p class="portrait-caption"><span class="caption-circle"></span> ARTIFICIAL INTELLIGENCE RESEARCH</p>
+        
       </div>
     </section>
 
-    <div class="wrap"><div class="hero-bottom-rule"><span>RESEARCH • GENERATIVE MODELS • COMPUTER VISION</span><span class="down-indicator">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></span></div></div>
+
 
     <section class="section wrap" id="news">
       <div class="section-heading">
