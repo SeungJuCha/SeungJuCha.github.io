@@ -127,10 +127,10 @@ def render():
       <a href="#top" class="site-name">SeungJu Cha</a>
       <nav aria-label="Main navigation">
         <a href="#news">News</a>
-        <a href="#awards">Awards</a>
         <a href="#publications">Publications</a>
         <a href="#education">Education</a>
         <a href="#service">Service</a>
+        <a href="#awards">Awards</a>
       </nav>
     </div>
   </header>
@@ -152,11 +152,6 @@ def render():
       <ul class="news-list">{render_news()}</ul>
     </section>
 
-    <section id="awards" class="section">
-      <h2>Awards</h2>
-      <ul class="news-list">{render_awards()}</ul>
-    </section>
-
     <section id="publications" class="section">
       <h2>Publications</h2>
       {render_publications()}
@@ -172,6 +167,11 @@ def render():
         <div><h2>Academic Service</h2><ul class="service-list">{render_service()}</ul></div>
         <div><h2>Technical Skills</h2><ul class="skills-list">{render_skills()}</ul></div>
       </div>
+    </section>
+
+    <section id="awards" class="section">
+      <h2>Awards</h2>
+      <ul class="news-list">{render_awards()}</ul>
     </section>
   </main>
   <footer class="footer"><div class="container">© {date.today().year} {h(D['name'])}</div></footer>

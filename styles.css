@@ -54,7 +54,7 @@ h3{font-size:18px;margin:0 0 6px;line-height:1.4}
 .service-list li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:5px 0;border-bottom:1px solid #eee;font-size:15.5px}
 .service-role{color:#666}
 .skills-list li{padding:5px 0;border-bottom:1px solid #eee;font-size:15.5px}
-.service-section{padding-bottom:36px}
+#awards{padding-bottom:36px}
 .footer{border-top:1px solid var(--line);padding:14px 0 22px;color:#777;font-size:13px}
 @media(max-width:760px){
  .header-inner{flex-wrap:wrap;padding:10px 0;align-items:center;row-gap:7px}
