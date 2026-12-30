@@ -7,6 +7,7 @@ or push to main: the GitHub Pages workflow runs the builder automatically.
 from __future__ import annotations
 
 import json
+from hashlib import sha256
 from datetime import date
 from html import escape
 from pathlib import Path
@@ -17,6 +18,10 @@ D=json.loads((ROOT/'content.json').read_text(encoding='utf-8'))
 
 def h(v):
     return escape(str(v), quote=True)
+
+def asset(path):
+    version=sha256((ROOT/path).read_bytes()).hexdigest()[:12]
+    return f'{h(path)}?v={version}'
 
 def url(v):
     if not v: return ''
@@ -43,6 +48,19 @@ def render_news():
         </li>''')
     return '\n'.join(rows)
 
+def render_awards():
+    rows=[]
+    for paper in D['publications']:
+        award=paper.get('award')
+        if not award: continue
+        title=link(award['url'],award['name'])
+        rows.append(f'''<li class="news-item">
+          <time datetime="{h(award['year'])}">{h(award['year'])}</time>
+          <div><div class="news-title">{title} · {h(award['event'])}</div>
+          <div class="news-detail">{link(paper['url'],paper['title'])}</div></div>
+        </li>''')
+    return '\n'.join(rows)
+
 def render_publications():
     pubs=D['publications']
     sections=[]
@@ -53,9 +71,15 @@ def render_publications():
             authorlist=h(p['authors']).replace(h(D['name']),f'<strong>{h(D["name"])}</strong>')
             title=link(p.get('url',''),p['title'])
             venue=h(p['venue'])
-            if p.get('award'): venue+=f' <span class="note">({h(p["award"])})</span>'
+            if p.get('presentation'): venue+=f' ({h(p["presentation"])})'
+            if p.get('award'):
+                award=p['award']
+                credit=award['name']
+                if p['venue']!=f"{award['event']} {award['year']}":
+                    credit=f"{award['event']} · {credit}"
+                venue+=f' · {link(award["url"],credit)}'
             actions=[]
-            for key,label in [('url','Paper'),('code_url','Code')]:
+            for key,label in [('url','Paper'),('code_url','Code'),('poster_url','Poster')]:
                 if p.get(key):actions.append(link(p[key],label))
             action=' <span aria-hidden="true">·</span> '.join(actions)
             rows.append(f'''<li class="pub-item">
@@ -81,10 +105,9 @@ def render_skills():
 
 def render():
     otherlinks=D['links']
-    socials=' <span aria-hidden="true">·</span> '.join(link(otherlinks[key],label) for key,label in [('scholar','Google Scholar'),('github','GitHub'),('linkedin','LinkedIn')])
-    socials+=' <span aria-hidden="true">·</span> <a href="assets/SeungJu_Cha_CV.pdf" target="_blank" rel="noopener noreferrer">CV (PDF)</a>'
-    interests='; '.join(h(x) for x in D['research_interests'])
-    emails=' <span aria-hidden="true">·</span> '.join(mail(x) for x in D['emails'])
+    socials=' '.join(link(otherlinks[key],label) for key,label in [('scholar','Google Scholar'),('github','GitHub'),('linkedin','LinkedIn')])
+    socials+=f' <a href="{asset("assets/SeungJu_Cha_CV.pdf")}" target="_blank" rel="noopener noreferrer">CV (PDF)</a>'
+    emails=' '.join(mail(x) for x in D['emails'])
     description='SeungJu Cha, Ph.D. student at Hanyang University, researching efficient generative modeling, diffusion model acceleration and training-free inference optimization.'
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -95,7 +118,7 @@ def render():
   <meta name="color-scheme" content="light">
   <title>SeungJu Cha · Hanyang University</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261229-2">
+  <link rel="stylesheet" href="{asset('styles.css')}">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -104,6 +127,7 @@ def render():
       <a href="#top" class="site-name">SeungJu Cha</a>
       <nav aria-label="Main navigation">
         <a href="#news">News</a>
+        <a href="#awards">Awards</a>
         <a href="#publications">Publications</a>
         <a href="#education">Education</a>
         <a href="#service">Service</a>
@@ -119,7 +143,6 @@ def render():
       <img class="portrait" src="assets/profile.webp" alt="Portrait of SeungJu Cha" width="197" height="262" fetchpriority="high">
       <div class="intro-body">
         <p>{h(D['intro'])}</p>
-        <p class="interests"><strong>Research interests:</strong> {interests}</p>
         <div class="contacts"><div>{emails}</div><div>{socials}</div></div>
       </div>
     </section>
@@ -127,6 +150,11 @@ def render():
     <section id="news" class="section">
       <h2>News</h2>
       <ul class="news-list">{render_news()}</ul>
+    </section>
+
+    <section id="awards" class="section">
+      <h2>Awards</h2>
+      <ul class="news-list">{render_awards()}</ul>
     </section>
 
     <section id="publications" class="section">
@@ -140,8 +168,10 @@ def render():
     </section>
 
     <section id="service" class="section service-section">
-      <h2>Academic Service &amp; Technical Skills</h2>
-      <div class="service-grid"><div><h3>Academic Service</h3><ul class="service-list">{render_service()}</ul></div><div><h3>Technical Skills</h3><ul class="skills-list">{render_skills()}</ul></div></div>
+      <div class="service-grid">
+        <div><h2>Academic Service</h2><ul class="service-list">{render_service()}</ul></div>
+        <div><h2>Technical Skills</h2><ul class="skills-list">{render_skills()}</ul></div>
+      </div>
     </section>
   </main>
   <footer class="footer"><div class="container">© {date.today().year} {h(D['name'])}</div></footer>

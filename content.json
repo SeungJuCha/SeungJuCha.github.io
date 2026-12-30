@@ -4,12 +4,11 @@
   "institution": "Hanyang University",
   "location": "Republic of Korea",
   "advisor": "Prof. Dong-Jin Kim",
-  "intro": "I am a Ph.D. student in Artificial Intelligence at Hanyang University, advised by Prof. Dong-Jin Kim. My research focuses on efficient generative modeling and diffusion model acceleration, particularly training-free inference optimization using token merging and feature caching. I am also interested in efficient long-horizon video generation.",
+  "intro": "I am advised by Prof. Dong-Jin Kim. My research focuses on diffusion model acceleration for image and video generation. I study how to merge tokens and reuse features across denoising steps without retraining the model. I am particularly interested in efficient long-form video generation.",
   "research_interests": [
-    "Diffusion Model Acceleration",
-    "Training-Free Efficient Inference",
-    "Token Merging & Feature Caching",
-    "Efficient Image & Video Generation"
+    "Diffusion model acceleration",
+    "training-free inference",
+    "long-form video generation"
   ],
   "emails": [
     "sju9020@hanyang.ac.kr",
@@ -68,7 +67,8 @@
       "venue": "NeurIPS 2026",
       "year": 2026,
       "url": "https://arxiv.org/abs/2610.22370",
-      "code_url": "https://github.com/SeungJuCha/DaTMe"
+      "code_url": "https://github.com/SeungJuCha/DaTMe",
+      "poster_url": "https://neurips.cc/virtual/2026/poster/151199"
     },
     {
       "category": "Generative Modeling",
@@ -85,8 +85,36 @@
       "authors": "Kwanyoung Lee, SeungJu Cha, Yebin Ahn, Sungho Koh, Dong-Jin Kim",
       "venue": "ACCV 2026",
       "year": 2026,
-      "award": "Oral",
-      "url": "https://arxiv.org/abs/2610.22267"
+      "url": "https://arxiv.org/abs/2610.22267",
+      "presentation": "Oral",
+      "award": {
+        "name": "Best Paper Honorable Mention",
+        "event": "ACCV",
+        "url": "https://accv2026.org/awards/",
+        "year": 2026
+      }
+    },
+    {
+      "category": "Generative Modeling",
+      "title": "Adaptive Auxiliary Prompt Blending for Target-Faithful Diffusion Generation",
+      "authors": "Kwanyoung Lee, SeungJu Cha, Yebin Ahn, Hyunwoo Oh, Sungho Koh, Dong-Jin Kim",
+      "venue": "CVPR 2026",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2603.19158",
+      "award": {
+        "name": "Honorable Mention",
+        "event": "32nd Samsung Humantech Paper Awards",
+        "year": 2026,
+        "url": "https://mmai.hanyang.ac.kr/publications"
+      }
+    },
+    {
+      "category": "Generative Modeling",
+      "title": "ADAPT: Attention Driven Adaptive Prompt Scheduling and InTerpolating Orthogonal Complements for Rare Concepts Generation",
+      "authors": "Kwanyoung Lee, Hyunwoo Oh, SeungJu Cha, Sungho Koh, Dong-Jin Kim",
+      "venue": "CVPR 2026 Findings",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2603.19157"
     },
     {
       "category": "Generative Modeling",
@@ -103,22 +131,6 @@
       "venue": "CVPR 2025",
       "year": 2025,
       "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Cha_VerbDiff_Text-Only_Diffusion_Models_with_Enhanced_Interaction_Awareness_CVPR_2025_paper.html"
-    },
-    {
-      "category": "Generative Modeling",
-      "title": "Adaptive Auxiliary Prompt Blending for Target-Faithful Diffusion Generation",
-      "authors": "Kwanyoung Lee, SeungJu Cha, Yebin Ahn, Hyunwoo Oh, Sungho Koh, Dong-Jin Kim",
-      "venue": "CVPR 2026",
-      "year": 2026,
-      "url": "https://arxiv.org/abs/2603.19158"
-    },
-    {
-      "category": "Generative Modeling",
-      "title": "ADAPT: Attention Driven Adaptive Prompt Scheduling and InTerpolating Orthogonal Complements for Rare Concepts Generation",
-      "authors": "Kwanyoung Lee, Hyunwoo Oh, SeungJu Cha, Sungho Koh, Dong-Jin Kim",
-      "venue": "CVPR 2026 Findings",
-      "year": 2026,
-      "url": "https://arxiv.org/abs/2603.19157"
     },
     {
       "category": "Generative Modeling",
@@ -183,12 +195,16 @@
   ],
   "academic_service": [
     {
-      "name": "NeurIPS 2026",
-      "detail": "Top Reviewer"
+      "name": "CVPR 2027",
+      "detail": "Reviewer"
     },
     {
       "name": "AAAI 2027",
       "detail": "Reviewer"
+    },
+    {
+      "name": "NeurIPS 2026",
+      "detail": "Top Reviewer"
     },
     {
       "name": "ACCV 2026",
