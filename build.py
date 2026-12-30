@@ -108,7 +108,7 @@ def render():
     socials=' '.join(link(otherlinks[key],label) for key,label in [('scholar','Google Scholar'),('github','GitHub'),('linkedin','LinkedIn')])
     socials+=f' <a href="{asset("assets/SeungJu_Cha_CV.pdf")}" target="_blank" rel="noopener noreferrer">CV (PDF)</a>'
     emails=' '.join(mail(x) for x in D['emails'])
-    description='SeungJu Cha, Ph.D. student at Hanyang University, researching efficient generative modeling, diffusion model acceleration and training-free inference optimization.'
+    description='SeungJu Cha, Ph.D. student at Hanyang University, researching efficient image and video generation, diffusion model acceleration and long-form video generation.'
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>

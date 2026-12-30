@@ -4,11 +4,10 @@
   "institution": "Hanyang University",
   "location": "Republic of Korea",
   "advisor": "Prof. Dong-Jin Kim",
-  "intro": "I am advised by Prof. Dong-Jin Kim. My research focuses on diffusion model acceleration for image and video generation. I study how to merge tokens and reuse features across denoising steps without retraining the model. I am particularly interested in efficient long-form video generation.",
+  "intro": "I am advised by Prof. Dong-Jin Kim. My research focuses on efficient image and video generation. I am particularly interested in accelerating diffusion models and maintaining temporal consistency in long videos.",
   "research_interests": [
-    "Diffusion model acceleration",
-    "training-free inference",
-    "long-form video generation"
+    "Efficient Image and Video Generation",
+    "Autoregressive Video Diffusion"
   ],
   "emails": [
     "sju9020@hanyang.ac.kr",

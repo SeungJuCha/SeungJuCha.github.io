@@ -73,8 +73,8 @@ def render(d):
         r'\centerlinecv{12pt}{' + tex(d['institution'] + ', ' + d['location']) + '}',
         r'\centerlinecv{19pt}{' + r'\hspace{15.67pt}'.join(contacts) + '}',
         r'\heading[33.789bp]{Research Interests}',
-        r'\cvline{12.5pt}{\textbullet\ \textbf{Diffusion Model Acceleration:} Training-Free Inference, Token Merging, Feature Caching.\hfil}',
-        r'\cvline{14pt}{\textbullet\ \textbf{Autoregressive Video Diffusion:} Efficient Long-Horizon Video Generation, Temporal Consistency.\hfil}',
+        r'\cvline{12.5pt}{\textbullet\ \textbf{' + tex(d['research_interests'][0]) + r'}\hfil}',
+        r'\cvline{14pt}{\textbullet\ \textbf{' + tex(d['research_interests'][1]) + r':} Efficient Long-Horizon Video Generation, Temporal Consistency.\hfil}',
         r'\heading{Education}',
     ]
     for i, ed in enumerate(d['education']):
